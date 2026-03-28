@@ -1,45 +1,174 @@
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Courier New', monospace;
+    background: #000;
+    color: #00FF41;
+    overflow: hidden;
 }
 
-code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
-}
-
-.App {
-    text-align: center;
-}
-
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
-
-.App-header {
-    background-color: #282c34;
+.matrix-bg {
+    position: relative;
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
 }
 
-.App-link {
-    color: #61dafb;
+.matrix-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 65, 0.03) 0px,
+        rgba(0, 255, 65, 0.03) 1px,
+        transparent 1px,
+        transparent 20px
+    );
+    animation: matrix-rain 10s linear infinite;
 }
 
-.heart {
-    color: #ff0000;
+@keyframes matrix-rain {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
 }
 
-.small {
-    font-size: 0.75rem;
+.landing {
+    text-align: center;
+    z-index: 1;
+    position: relative;
+}
+
+.landing h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 10px #00FF41;
+    margin-bottom: 2rem;
+}
+
+.player-input {
+    margin: 1rem 0;
+}
+
+.player-input label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.player-input input {
+    background: #000;
+    border: 1px solid #00FF41;
+    color: #00FF41;
+    padding: 0.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+}
+
+.symbol-choice {
+    margin: 1rem 0;
+}
+
+.symbol-choice label {
+    margin-right: 1rem;
+}
+
+.enter-matrix {
+    background: #000;
+    border: 1px solid #00FF41;
+    color: #00FF41;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    text-shadow: 0 0 5px #00FF41;
+    transition: all 0.3s;
+}
+
+.symbol-choice input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+.game-container {
+    text-align: center;
+    z-index: 1;
+    position: relative;
+}
+
+.game-container h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 10px #00FF41;
+    margin-bottom: 1rem;
+}
+
+#turn-indicator {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px #00FF41;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    margin: 0 auto 2rem;
+    border: 2px solid #00FF41;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.cell {
+    background: #000;
+    border: 1px solid #00FF41;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-shadow: 0 0 5px #00FF41;
+}
+
+.cell:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 5px #00FF41;
+}
+
+.cell.winning {
+    animation: glitch 0.5s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.reset-matrix {
+    background: #000;
+    border: 1px solid #00FF41;
+    color: #00FF41;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    text-shadow: 0 0 5px #00FF41;
+    transition: all 0.3s;
+}
+
+.reset-matrix:hover {
+    background: #00FF41;
+    color: #000;
+    box-shadow: 0 0 10px #00FF41;
+}
+
+#message {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px #00FF41;
 }

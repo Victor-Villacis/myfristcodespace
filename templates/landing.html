@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter the Matrix - Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+    <div class="matrix-bg">
+        <div class="landing">
+            <h1>Enter the Matrix</h1>
+            <div class="player-input">
+                <label for="player_name">Your Name:</label>
+                <input type="text" id="player_name" required>
+            </div>
+            <div class="symbol-choice">
+                <label>Your Symbol:</label><br>
+                <input type="radio" id="x" name="symbol" value="X" checked>
+                <label for="x">X</label>
+                <input type="radio" id="o" name="symbol" value="O">
+                <label for="o">O</label>
+            </div>
+            <button id="generate-btn" class="enter-matrix">Generate Matrix Link</button>
+            <div id="link-container" style="display: none;">
+                <p>Share this link with your opponent:</p>
+                <input type="text" id="game-link" readonly>
+                <button id="copy-btn">Copy Link</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            const playerName = document.getElementById('player_name').value;
+            const symbol = document.querySelector('input[name="symbol"]:checked').value;
+            if (!playerName) {
+                alert('Please enter your name.');
+                return;
+            }
+            fetch('/generate_room')
+            .then(response => response.json())
+            .then(data => {
+                const roomId = data.room_id;
+                const link = `${window.location.origin}/game/${roomId}`;
+                document.getElementById('game-link').value = link;
+                document.getElementById('link-container').style.display = 'block';
+                // Store in sessionStorage for the game page
+                sessionStorage.setItem('player_name', playerName);
+                sessionStorage.setItem('symbol_choice', symbol);
+                sessionStorage.setItem('room_id', roomId);
+            });
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            const linkInput = document.getElementById('game-link');
+            linkInput.select();
+            document.execCommand('copy');
+            alert('Link copied to clipboard!');
+        });
+    </script>
+</body>
+</html>
